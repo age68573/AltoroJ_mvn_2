@@ -1,17 +1,17 @@
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\servlet\AccountViewServlet.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\servlet\SurveyServlet.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\servlet\CCApplyServlet.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\model\Transaction.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\servlet\FeedbackServlet.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\servlet\LoginServlet.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\util\DBUtil.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\filter\AdminFilter.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\servlet\AdminServlet.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\filter\AuthFilter.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\servlet\RedirectServlet.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\servlet\SubscribeServlet.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\util\ServletUtil.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\model\User.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\servlet\AdminLoginServlet.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\servlet\TransferServlet.java
-C:\Sample Applications\AltoroJ_mvn_2\src\main\java\com\ibm\security\appscan\altoromutual\model\Account.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/filter/AdminFilter.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/filter/AuthFilter.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/model/Account.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/model/Transaction.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/model/User.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/servlet/AccountViewServlet.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/servlet/AdminLoginServlet.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/servlet/AdminServlet.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/servlet/CCApplyServlet.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/servlet/FeedbackServlet.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/servlet/LoginServlet.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/servlet/RedirectServlet.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/servlet/SubscribeServlet.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/servlet/SurveyServlet.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/servlet/TransferServlet.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/util/DBUtil.java
+/usr/src/mymaven/src/main/java/com/ibm/security/appscan/altoromutual/util/ServletUtil.java

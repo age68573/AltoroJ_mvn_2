@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: altoroj-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: altoroj
+  namespace: altoroj-app
+  labels:
+    app: altoroj
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: altoroj
+  template:
+    metadata:
+      labels:
+        app: altoroj
+    spec:
+      containers:
+        - name: altoroj
+          image: age68573/altoroj:1.0.4   # <-- 如果你的 image 名稱不同請改這裡
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: CATALINA_OPTS
+              value: "-Xms256m -Xmx512m -Dfile.encoding=UTF-8"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 40
+            periodSeconds: 20
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: altoroj
+  namespace: altoroj-app
+spec:
+  type: NodePort    # 如果你只在 cluster 內存取，可改成 ClusterIP
+  selector:
+    app: altoroj
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      nodePort: 30080   # <--- 可以改成你喜歡的 port (30000-32767)
+
