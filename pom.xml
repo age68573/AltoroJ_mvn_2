@@ -1,76 +1,111 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project
+	xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>com.ibm.rational.appscan.altoromutual</groupId>
-  <artifactId>AltoroJ_mvn</artifactId>
-  <packaging>war</packaging>
-  <version>1.0-SNAPSHOT</version>
-  <name>AltoroJ_mvn Maven Webapp</name>
-  <url>http://maven.apache.org</url>
-  <dependencies>
-  	<dependency>
-      <groupId>javax.servlet</groupId>
-      <artifactId>servlet-api</artifactId>
-      <version>2.4</version>
-      <scope>provided</scope>
-  	</dependency>
-  	<dependency>
-      <groupId>com.ibm.security.appscan</groupId>
-      <artifactId>Log4AltoroJ</artifactId>
-      <version>1.0</version>
-      <scope>system</scope>
-      <systemPath>${project.basedir}/Log4AltoroJ.jar</systemPath>
-  	</dependency>
-  	<dependency>
-      <groupId>commons-lang</groupId>
-      <artifactId>commons-lang</artifactId>
-      <version>2.5</version>
-      <scope>provided</scope>
-  	</dependency>
-	<dependency>
-      <groupId>commons-codec</groupId>
-      <artifactId>commons-codec</artifactId>
-      <version>1.6</version>
-      <scope>provided</scope>
-  	</dependency>
-  </dependencies>  
-
-  <build>
-    <finalName>AltoroJ_mvn</finalName>
-    <plugins>
-    	<plugin>
-   			<artifactId>maven-compiler-plugin</artifactId>
-   			<configuration>
-     			<source>1.5</source>
-			     <target>1.5</target>
-   			</configuration>
- 		</plugin> 
-
-	<plugin>
-		<groupId>org.codehaus.mojo</groupId>
-		<artifactId>ounce-maven-plugin</artifactId>
-		<configuration>
-			<installDir>C:\Program Files (x86)\IBM\AppScanSource</installDir>
-			<applicationFile>${basedir}/${artifactId}.paf</applicationFile>
-			<includeTestSources>false</includeTestSources>
-			<assessmentOutput>${basedir}/${artifactId}-assessment.ozasmt</assessmentOutput>
-			<waitForScan>true</waitForScan> 
-			<reportType>Findings</reportType>
-			<reportOutputType>html</reportOutputType>
-			<reportOutputPath>${basedir}/report.html</reportOutputPath>
-			<includeSrcBefore>5</includeSrcBefore>
-			<includeSrcAfter>5</includeSrcAfter>			
-		</configuration>
-		<executions>
-			<execution>
-				<id>create ounce project</id>
-				<goals>
-					<goal>report</goal>
-				</goals>
-			</execution>
-		</executions>
-	</plugin>    
-
-    </plugins>
-  </build>
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.ibm.rational.appscan.altoromutual</groupId>
+	<artifactId>AltoroJ_mvn</artifactId>
+	<packaging>war</packaging>
+	<version>1.0-SNAPSHOT</version>
+	<name>AltoroJ_mvn Maven Webapp</name>
+	<url>http://maven.apache.org</url>
+	<dependencies>
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>servlet-api</artifactId>
+			<version>2.4</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.ibm.security.appscan</groupId>
+			<artifactId>Log4AltoroJ</artifactId>
+			<version>1.0</version>
+			<scope>system</scope>
+			<systemPath>${project.basedir}/Log4AltoroJ.jar</systemPath>
+		</dependency>
+		<dependency>
+			<groupId>commons-lang</groupId>
+			<artifactId>commons-lang</artifactId>
+			<version>2.5</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>commons-codec</groupId>
+			<artifactId>commons-codec</artifactId>
+			<version>1.6</version>
+			<scope>provided</scope>
+		</dependency>
+		<!-- 範例：Log4j core（歷史上 2.0-beta9 ~ 2.14.1 有 CVE-2021-44228）-->
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+			<version>2.14.1</version>
+			<!-- 舊版示範（vulnerable）-->
+		</dependency>
+		<!-- 範例：Jackson Databind（較舊 2.9.x 系列歷史上有多個反序列化 RCE 弱點）-->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>2.9.9.3</version>
+			<!-- 舊版示範（vulnerable）-->
+		</dependency>
+		<!-- 範例：Apache Commons FileUpload（舊版可能有路徑遍歷 / 溢位問題）-->
+		<dependency>
+			<groupId>commons-fileupload</groupId>
+			<artifactId>commons-fileupload</artifactId>
+			<version>1.2.1</version>
+			<!-- 舊版示範 -->
+		</dependency>
+		<!-- 範例：Google Guava（通常是 Apache-2.0；舊版有過若干 bug/弱點）-->
+		<dependency>
+			<groupId>com.google.guava</groupId>
+			<artifactId>guava</artifactId>
+			<version>19.0</version>
+			<!-- 舊版示範 -->
+		</dependency>
+		<!-- 範例：BouncyCastle（常用於 crypto；有 license 可被識別）-->
+		<dependency>
+			<groupId>org.bouncycastle</groupId>
+			<artifactId>bcprov-jdk15on</artifactId>
+			<version>1.56</version>
+			<!-- 舊版示範 -->
+		</dependency>
+	</dependencies>
+	<build>
+		<finalName>AltoroJ_mvn</finalName>
+		<plugins>
+			<plugin>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>1.5</source>
+					<target>1.5</target>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>ounce-maven-plugin</artifactId>
+				<configuration>
+					<installDir>C:\Program Files (x86)\IBM\AppScanSource</installDir>
+					<applicationFile>${basedir}/${artifactId}.paf</applicationFile>
+					<includeTestSources>false</includeTestSources>
+					<assessmentOutput>${basedir}/${artifactId}-assessment.ozasmt</assessmentOutput>
+					<waitForScan>true</waitForScan>
+					<reportType>Findings</reportType>
+					<reportOutputType>html</reportOutputType>
+					<reportOutputPath>${basedir}/report.html</reportOutputPath>
+					<includeSrcBefore>5</includeSrcBefore>
+					<includeSrcAfter>5</includeSrcAfter>
+				</configuration>
+				<executions>
+					<execution>
+						<id>create ounce project</id>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
 </project>
+
